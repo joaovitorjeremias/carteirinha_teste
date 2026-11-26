@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Agro do Jair - Carteirinha</title>
+<title>Carteirinha Pet</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#005e3a">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Agro do Jair - Carteirinha">
+<meta name="apple-mobile-web-app-title" content="Carteirinha">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
@@ -98,7 +98,7 @@ dialog{border:0;border-radius:28px;background:var(--card);color:var(--brown);pad
 dialog::backdrop{background:rgba(76,55,26,.45)}
 dialog h3{color:var(--green);font-size:22px;margin-bottom:16px}
 .row{display:flex;gap:10px;justify-content:flex-end;margin-top:6px}
-@media(max-width:560px){.grid{grid-template-columns:1fr}nav.tabs button{font-size:14px;padding:10px 4px}#delPet{display:none}#tabs{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}nav.tabs button{font-size:14px;padding:10px 4px}#delPet{display:none}}
 
 #verify{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px}
@@ -121,6 +121,10 @@ nav.tabs.two{grid-template-columns:repeat(2,1fr)}
 .rrow{padding:8px 0;border-bottom:2px dashed var(--line)}
 @media(max-width:560px){.stats{grid-template-columns:repeat(2,1fr)}}
 #tabs{grid-template-columns:repeat(4,1fr)}
+.sched{background:#fff;border:2px solid var(--line);border-radius:20px;padding:14px 16px;margin-bottom:18px}
+.sched h4{font-family:Fredoka,sans-serif;font-weight:500;color:var(--green);margin:0 0 4px;font-size:18px}
+.srow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-top:2px dashed var(--line);flex-wrap:wrap}
+.srow .badge{margin:0}
 /* animacoes */
 @keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 @keyframes pop{0%{opacity:0;transform:scale(.92) translateY(12px)}60%{transform:scale(1.015)}100%{opacity:1;transform:none}}
@@ -156,19 +160,46 @@ input:focus,select:focus{transform:translateY(-2px);box-shadow:0 6px 0 rgba(175,
 dialog[open]{animation:pop .35s cubic-bezier(.3,1.4,.5,1)}
 dialog[open]::backdrop{animation:fadeUp .3s}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+.emo{line-height:1;display:inline-block;vertical-align:-2px}
+.hero .logo{background:var(--lime);color:var(--green)}
+.chip.on{background:var(--green);border-color:var(--green);color:#fff}
+.mods{display:grid;gap:10px;margin-bottom:14px}
+.mbtn{background:var(--lime);color:var(--green);border:0;border-radius:20px;padding:14px;font-family:Fredoka,sans-serif;font-size:18px;box-shadow:0 5px 0 #8fb53f;transition:transform .15s,box-shadow .15s}
+.mbtn:hover{transform:translateY(-2px)}
+.mbtn:active{transform:translateY(3px);box-shadow:0 2px 0 #8fb53f}
+.crow{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;align-items:center}
+.crow .cn{flex:1 1 160px;width:auto}.crow .cm{flex:2 1 220px;width:auto}.crow .cd{flex:0 0 84px;width:84px}
+.ti{display:none}
+nav.tabs button .sm{display:none}
+nav.tabs button b{font-weight:500}
+.auth-card .logo{animation:none!important}
+@media(max-width:560px){
+  main#home{padding-bottom:110px}
+  #tabs{position:fixed;top:auto;left:0;right:0;bottom:0;z-index:20;margin:0;grid-template-columns:repeat(4,1fr);gap:4px;padding:6px 8px calc(6px + env(safe-area-inset-bottom));background:var(--card);border-top:2px solid var(--line);border-radius:22px 22px 0 0;box-shadow:0 -6px 18px rgba(76,55,26,.12)}
+  #tabs button{border:0;background:transparent;border-radius:16px;padding:7px 2px;font-family:Nunito,sans-serif;font-size:11px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--brown2)}
+  #tabs button .ti{display:block;width:24px;height:24px}
+  #tabs button .lg,#tabs button span{display:none}
+  #tabs button .sm{display:block;font-weight:700}
+  #tabs button.on{background:var(--lime);color:var(--green)}
+  #tabs button:hover{transform:none}
+}
 </style>
 </head>
 <body>
 
 <svg width="0" height="0" style="position:absolute"><symbol id="paw" viewBox="0 0 24 24"><ellipse cx="5.2" cy="10" rx="2.2" ry="2.9"/><ellipse cx="9.4" cy="5.6" rx="2.2" ry="2.9"/><ellipse cx="14.6" cy="5.6" rx="2.2" ry="2.9"/><ellipse cx="18.8" cy="10" rx="2.2" ry="2.9"/><path d="M12 11c-3.3 0-6 2.7-6 5.6 0 2 1.6 3 3.2 3 1 0 1.8-.4 2.8-.4s1.8.4 2.8.4c1.6 0 3.2-1 3.2-3 0-2.9-2.7-5.6-6-5.6z"/></symbol>
 <symbol id="cat" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M4 3l5 3.2a9 9 0 0 1 6 0L20 3v8.5a8 8 0 0 1-16 0zM8.8 10.3a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4zM15.2 10.3a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4zM10.6 14.4h2.8L12 15.9z"/></symbol>
-<symbol id="dog" viewBox="0 0 24 24"><path d="M6.2 6.2C3.6 5.8 2 8.5 2.5 12.5c.2 1.6 1.6 2.3 3 1.5z"/><path d="M17.8 6.2c2.6-.4 4.2 2.3 3.7 6.3-.2 1.6-1.6 2.3-3 1.5z"/><path fill-rule="evenodd" d="M12 6.2a6.5 6.8 0 1 0 0 13.6 6.5 6.8 0 0 0 0-13.6zM9.2 11.2a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2zM14.8 11.2a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2zM10.4 15.4h3.2L12 17z"/></symbol></svg>
+<symbol id="dog" viewBox="0 0 24 24"><path d="M6.2 6.2C3.6 5.8 2 8.5 2.5 12.5c.2 1.6 1.6 2.3 3 1.5z"/><path d="M17.8 6.2c2.6-.4 4.2 2.3 3.7 6.3-.2 1.6-1.6 2.3-3 1.5z"/><path fill-rule="evenodd" d="M12 6.2a6.5 6.8 0 1 0 0 13.6 6.5 6.8 0 0 0 0-13.6zM9.2 11.2a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2zM14.8 11.2a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2zM10.4 15.4h3.2L12 17z"/></symbol>
+<symbol id="i-vacina" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 2 4 4"/><path d="m17 7 3-3"/><path d="M19 9 8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5"/><path d="m9 11 4 4"/><path d="m5 19-3 3"/><path d="m14 4 6 6"/></symbol>
+<symbol id="i-vermifugo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></symbol>
+<symbol id="i-antipulgas" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></symbol>
+<symbol id="i-peso" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></symbol></svg>
 
 <!-- LOGIN -->
 <section id="auth"><svg class="paw bgpaw" style="left:8%;top:12%;font-size:46px;--r:-20deg;animation-delay:-0s"><use href="#paw"/></svg><svg class="paw bgpaw" style="left:80%;top:10%;font-size:34px;--r:25deg;animation-delay:-2s"><use href="#paw"/></svg><svg class="paw bgpaw" style="left:88%;top:58%;font-size:54px;--r:15deg;animation-delay:-4s"><use href="#paw"/></svg><svg class="paw bgpaw" style="left:6%;top:72%;font-size:40px;--r:-10deg;animation-delay:-1s"><use href="#paw"/></svg><svg class="paw bgpaw" style="left:45%;top:88%;font-size:30px;--r:30deg;animation-delay:-3s"><use href="#paw"/></svg><svg class="paw bgpaw" style="left:60%;top:6%;font-size:26px;--r:-30deg;animation-delay:-5s"><use href="#paw"/></svg>
   <div class="auth-card">
     <div class="logo"><svg class="paw"><use href="#paw"/></svg></div>
-    <h1>Agro do Jair<br>Carteirinha</h1>
+    <h1>Carteirinha Pet</h1>
     <p>A saúde do seu bichinho, sempre em dia.</p>
     <div class="seg">
       <button id="tIn" class="on" type="button">Entrar</button>
@@ -207,7 +238,7 @@ dialog[open]::backdrop{animation:fadeUp .3s}
 <!-- APP -->
 <section id="app" class="hidden">
   <header>
-    <div class="brand"><svg class="paw"><use href="#paw"/></svg>Agro do Jair - Carteirinha</div>
+    <div class="brand"><svg class="paw"><use href="#paw"/></svg>Carteirinha Pet</div>
     <span id="who" style="font-size:14px;opacity:.85"></span>
     <button class="btn ghost hidden" id="admBtn">Administração</button>
     <button class="btn ghost" id="out">Sair</button>
@@ -225,7 +256,7 @@ dialog[open]::backdrop{animation:fadeUp .3s}
     </div>
     <div id="content" class="hidden">
       <div class="hero">
-        <div class="logo"><svg class="paw"><use id="pIco" href="#paw"/></svg></div>
+        <div class="logo" id="pLogo"></div>
         <div><h2 id="pName"></h2><p id="pInfo"></p></div>
         <button class="del" id="editPet" style="margin-left:auto">Editar</button>
         <button class="del" id="delPet" style="margin-left:0">Excluir pet</button>
@@ -245,7 +276,7 @@ dialog[open]::backdrop{animation:fadeUp .3s}
     <nav class="tabs">
       <button id="aU" class="on">Tutores<span>nome, e-mail ou telefone</span></button>
       <button id="aP">Animais<span>filtros e atrasos</span></button>
-      <button id="aM">Mensagens<span>textos do WhatsApp</span></button>
+      <button id="aM">Ajustes<span>mensagens, produtos, vacinas</span></button>
     </nav>
     <div class="panel" id="aPanel"></div>
   </main>
@@ -266,6 +297,14 @@ dialog[open]::backdrop{animation:fadeUp .3s}
   <p style="color:var(--brown2);font-size:14px;margin:0 0 16px;text-align:center">Tenha a Carteirinha Pet na tela inicial, abrindo em tela cheia como um aplicativo.</p>
   <p id="instIos" class="hidden" style="background:var(--cream);border-radius:14px;padding:10px 14px;font-size:13px;margin:0 0 16px">No iPhone ou iPad, abra no Safari, toque em <b>Compartilhar</b> e depois em <b>Adicionar à Tela de Início</b>.</p>
   <div class="row"><button type="button" class="btn ghost" id="instNo">Agora não</button><button type="button" class="btn" id="instGo">Instalar</button></div>
+</dialog>
+
+<dialog id="modDlg">
+  <div class="logo" style="width:56px;height:56px;font-size:28px"><svg class="paw"><use href="#paw"/></svg></div>
+  <h3 id="modT" style="text-align:center;margin-bottom:4px"></h3>
+  <p style="text-align:center;color:var(--brown2);font-size:14px;margin:0 0 16px">Qual é o modelo?</p>
+  <div id="modBtns" class="mods"></div>
+  <div class="row" style="justify-content:center"><button type="button" class="btn ghost" onclick="modDlg.close()">Cancelar</button></div>
 </dialog>
 
 <dialog id="profDlg">
@@ -380,9 +419,28 @@ let fresh = true, seen = new Set(), uid = null, pets = [], petId = null, records
 const TABS = {
   vacina: { label: "Vacinas", title: "Vacinas", sub: "Registre cada dose e quando é a próxima.", name: "Vacina e marca", ph: "Ex.: V10 Zoetis", d1: "Data da vacinação", d2: "Data da revacinação" },
   vermifugo: { label: "Vermífugos", title: "Vermífugos", sub: "Controle das vermifugações.", name: "Vermífugo e marca", ph: "Ex.: Drontal Bayer", d1: "Data da aplicação", d2: "Próxima dose (opcional)" },
-  antipulgas: { label: "Antipulgas e carrapatos", title: "Antipulgas e carrapatos", sub: "Proteção contra pulgas e carrapatos.", name: "Produto e marca", ph: "Ex.: Bravecto MSD", d1: "Data da aplicação", d2: "Próxima aplicação (opcional)" },
+  antipulgas: { label: "Antipulgas e carrapatos", title: "Antipulgas e carrapatos", sub: "Proteção contra pulgas e carrapatos.", name: "Produto e marca (toque num produto ou digite o seu)", ph: "Ex.: Bravecto MSD", d1: "Data da aplicação", d2: "Próxima aplicação (opcional)" },
   peso: { label: "Peso", title: "Peso", sub: "Acompanhe o peso ao longo do tempo.", d1: "Data da pesagem" }
 };
+const QUICK = {
+  vacina: [["+21 dias", "d21"], ["+1 ano", "y1"]],
+  vermifugo: [["+15 dias", "d15"], ["+30 dias", "d30"], ["+3 meses", "m3"]],
+  antipulgas: [["+30 dias", "d30"], ["+35 dias", "d35"], ["+45 dias", "d45"]]
+};
+const PUPPY = [
+  { k: "verm4", w: 4, tab: "vermifugo", name: "", label: "Vermífugo" },
+  { k: "poli1", w: 6, tab: "vacina", name: "", label: "Polivalente, 1ª dose" },
+  { k: "poli2", w: 9, tab: "vacina", name: "", label: "Polivalente, 2ª dose" },
+  { k: "poli3", w: 12, tab: "vacina", name: "", label: "Polivalente, 3ª dose" },
+  { k: "raiva", w: 12, tab: "vacina", name: "Antirrábica ", label: "Antirrábica (dose única)" }
+];
+let CAT = [], pending = null;
+const VAC_DEF = {
+  cao: [{ n: "V8", d: 21 }, { n: "V10", d: 21 }, { n: "V11", d: 21 }, { n: "V12", d: 21 }, { n: "Antirrábica", d: 365 }],
+  gato: [{ n: "V3", d: 21 }, { n: "V4", d: 21 }, { n: "V5", d: 21 }, { n: "Antirrábica", d: 365 }]
+};
+let VAC = JSON.parse(JSON.stringify(VAC_DEF));
+const addMonths = (iso, n) => { const d = new Date(iso + "T12:00:00"), day = d.getDate(); d.setMonth(d.getMonth() + n); if (d.getDate() !== day) d.setDate(0); return d.toISOString().slice(0, 10); };
 const today = () => new Date().toISOString().slice(0, 10);
 const addDays = (iso, n) => { const d = new Date(iso + "T12:00:00"); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); };
 const fmt = iso => /^\d{4}-\d{2}-\d{2}$/.test(iso) ? iso.split("-").reverse().join("/") : "";
@@ -435,6 +493,27 @@ async function enter(u) {
     pets.filter(p => !p.idx && !migrating.has(p.id)).forEach(migrate);
   });
   setTimeout(askInstall, 1500);
+  loadCat(); loadVac();
+}
+
+const normVac = (a, def) => Array.isArray(a) ? a.map(x => ({ n: String((x && x.n) || "").slice(0, 40), d: Math.min(730, Math.max(1, Number(x && x.d) || 21)) })).filter(x => x.n).slice(0, 30) : def;
+async function loadVac() {
+  try { const c = JSON.parse(localStorage.getItem("pet_vac_v1")); if (c && c.v) { VAC = { cao: normVac(c.v.cao, VAC_DEF.cao), gato: normVac(c.v.gato, VAC_DEF.gato) }; if (Date.now() - c.at < 43200000) return; } } catch (e) {}
+  try {
+    const sn = await getDoc(doc(db, "config", "vacinas")), d = sn.exists() ? sn.data() : {};
+    VAC = { cao: normVac(d.cao, VAC_DEF.cao), gato: normVac(d.gato, VAC_DEF.gato) };
+    localStorage.setItem("pet_vac_v1", JSON.stringify({ at: Date.now(), v: VAC }));
+    if (petId && $("rn") && !$("rn").value) renderPanel();
+  } catch (e) {}
+}
+async function loadCat() {
+  try { const c = JSON.parse(localStorage.getItem("pet_cat_v1")); if (c && Array.isArray(c.items)) { CAT = normCat(c.items); if (Date.now() - c.at < 43200000) return; } } catch (e) {}
+  try {
+    const sn = await getDoc(doc(db, "config", "antipulgas"));
+    CAT = sn.exists() ? normCat(sn.data().items) : [];
+    localStorage.setItem("pet_cat_v1", JSON.stringify({ at: Date.now(), items: CAT }));
+    const pr = $("prods"); if (pr) pr.innerHTML = prodBtns();
+  } catch (e) {}
 }
 
 /* resumo para o painel admin (1 doc por animal, sem precisar ler os registros) */
@@ -471,7 +550,7 @@ function watchRecords() {
 
 /* ---------- pets ---------- */
 function renderPets() {
-  $("pets").innerHTML = pets.map(p => `<button class="pet ${p.id === petId ? "on" : ""}" data-id="${p.id}"><svg class="paw" style="font-size:19px"><use href="#${ico(p.species)}"/></svg>${esc(p.name)}</button>`).join("");
+  $("pets").innerHTML = pets.map(p => `<button class="pet ${p.id === petId ? "on" : ""}" data-id="${p.id}">${petIco(p.species, 18)}${esc(p.name)}</button>`).join("");
   $("pets").querySelectorAll(".pet").forEach(b => b.onclick = () => { petId = b.dataset.id; fresh = true; renderPets(); watchRecords(); });
   $("empty").classList.toggle("hidden", pets.length > 0);
   $("content").classList.toggle("hidden", pets.length === 0);
@@ -505,6 +584,74 @@ $("delPet").onclick = async () => {
 };
 
 /* ---------- conteúdo ---------- */
+function monthsBetween(b, d) {
+  const x = new Date(b + "T12:00:00"), y = new Date(d + "T12:00:00");
+  let m = (y.getFullYear() - x.getFullYear()) * 12 + y.getMonth() - x.getMonth();
+  if (y.getDate() < x.getDate()) m--;
+  return m;
+}
+const nrm = v => (v || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+const isRab = r => r.step === "raiva" || /rabica|raiva/.test(nrm(r.name));
+const isPoli = r => r.type === "vacina" && !isRab(r) && ((r.step || "").startsWith("poli") || /^v\d+\b/.test(nrm(r.name)) || /polivalente/.test(nrm(r.name)));
+function doneFor(k) {
+  const by = (a, b) => a.date.localeCompare(b.date);
+  const pol = records.filter(isPoli).sort(by);
+  if (k === "poli1") return pol[0];
+  if (k === "poli2") return pol[1];
+  if (k === "poli3") return pol[2];
+  if (k === "raiva") return records.filter(r => r.type === "vacina" && isRab(r)).sort(by)[0];
+  if (k === "verm4") return records.filter(r => r.type === "vermifugo").sort(by)[0];
+}
+const matchVac = (name, list) => {
+  const t = nrm(name); let best = -1;
+  list.forEach((e, i) => { const k = nrm(e.n); if ((t === k || t.startsWith(k + " ")) && (best < 0 || k.length > nrm(list[best].n).length)) best = i; });
+  return best;
+};
+const vkey = (v, list) => { const i = matchVac(v, list); return i >= 0 ? nrm(list[i].n) : nrm(v); };
+const vacList = sp => sp === "Cachorro" ? VAC.cao : sp === "Gato" ? VAC.gato : [];
+const dTxt = n => n === 365 ? "1 ano" : `${n} dias`;
+const normCat = a => (Array.isArray(a) ? a : []).map(x => typeof x === "string" ? { n: x, m: [], d: 0 } : { n: String((x && x.n) || ""), m: Array.isArray(x && x.m) ? x.m.map(String) : [], d: Number(x && x.d) || 0 }).filter(x => x.n).slice(0, 100);
+const prodBtns = () => CAT.map((c, i) => `<button type="button" class="chip" data-prod="${i}">${esc(c.n)}</button>`).join("");
+function askModel(it, cb) {
+  $("modT").textContent = it.n;
+  $("modBtns").innerHTML = it.m.map((m, i) => `<button type="button" class="mbtn" data-i="${i}">${esc(m)}</button>`).join("");
+  $("modBtns").onclick = e => { const b = e.target.closest("[data-i]"); if (!b) return; $("modDlg").close(); cb(it.m[b.dataset.i]); };
+  $("modDlg").showModal();
+}
+const petIco = (sp, px) => sp === "Cachorro" ? `<span class="emo" style="font-size:${px}px">🐶</span>` : sp === "Gato" ? `<span class="emo" style="font-size:${px}px">🐱</span>` : `<svg class="paw" style="font-size:${px}px"><use href="#paw"/></svg>`;
+function suggestVac(name, date, step) {
+  const p = pets.find(x => x.id === petId), list = vacList(p && p.species);
+  const i = matchVac(name, list), e = i >= 0 ? list[i] : null, t = nrm(name);
+  const mk = (n, why) => ({ d: n === 365 ? addMonths(date, 12) : addDays(date, n), why });
+  if (step === "raiva" || /rabica|raiva/.test(t)) { const n = (e && e.d) || 365; return mk(n, `Antirrábica: próxima em ${dTxt(n)}.`); }
+  const n21 = (e && e.d) || 21;
+  if (p && p.species === "Cachorro") {
+    if (!p.birth) return mk(n21, `Sugerida: ${dTxt(n21)}. Informe o nascimento do pet para calcular pela idade.`);
+    if (monthsBetween(p.birth, date) >= 12) return mk(365, "Cão com mais de 1 ano: 1 ano entre as doses.");
+  }
+  const prev = isPoli({ type: "vacina", name, step })
+    ? records.filter(r => isPoli(r) && r.date <= date).length
+    : records.filter(r => r.type === "vacina" && r.date <= date && vkey(r.name, list) === vkey(name, list)).length;
+  const dose = step ? ({ poli1: 1, poli2: 2, poli3: 3 }[step] || 1) : prev + 1;
+  return dose < 3 ? mk(n21, `Dose ${dose}: próxima em ${dTxt(n21)}.`) : mk(365, "Após a 3ª dose: próxima em 1 ano.");
+}
+function scheduleHtml(p) {
+  if (!p || p.species !== "Cachorro" || !p.birth) return "";
+  const t = today(), mo = monthsBetween(p.birth, t);
+  if (mo < 0 || mo >= 12) return "";
+  const lim = addDays(t, 7), first = doneFor("poli1");
+  if (PUPPY.every(x => doneFor(x.k))) return "";
+  const rows = PUPPY.map(s => {
+    const due = addDays(p.birth, s.w * 7), rec = doneFor(s.k), locked = (s.k === "poli2" || s.k === "poli3") && !first && !rec;
+    const tag = rec ? `<span class="badge b-ok">Feito em ${fmt(rec.date)}</span>`
+      : locked ? `<span class="badge" style="background:#f1e3d8;color:var(--brown2)">Aguardando 1ª dose</span>`
+      : due < t ? `<span class="badge b-late">Atrasada</span>`
+      : due <= lim ? `<span class="badge b-soon">Em breve</span>`
+      : `<span class="badge" style="background:#f1e3d8;color:var(--brown2)">Programada</span>`;
+    return `<div class="srow"><div><b>${s.label}</b><div class="note">${s.w} semanas · ${fmt(due)}</div></div><div>${tag}${rec || locked ? "" : `<button type="button" class="chip" data-step="${s.k}" style="margin-left:8px">Registrar</button>`}</div></div>`;
+  }).join("");
+  return `<div class="sched"><h4>Cronograma do filhote</h4><p class="hint" style="margin:0 0 6px">Datas calculadas a partir do nascimento.</p>${rows}</div>`;
+}
 const ico = sp => sp === "Gato" ? "cat" : sp === "Cachorro" ? "dog" : "paw";
 function ageText(b) {
   const bd = new Date(b + "T12:00:00"), n = new Date();
@@ -519,12 +666,12 @@ function ageText(b) {
 }
 function renderContent() {
   const p = pets.find(x => x.id === petId); if (!p) return;
-  $("pName").textContent = p.name; $("pIco").setAttribute("href", "#" + ico(p.species));
+  $("pName").textContent = p.name; $("pLogo").innerHTML = petIco(p.species, 30);
   const lw = records.filter(x => x.type === "peso").sort((a, b) => b.date.localeCompare(a.date))[0];
   $("pInfo").textContent = [p.species, p.birth ? ageText(p.birth) : "", lw ? lw.name : ""].filter(Boolean).join(" · ");
   $("tabs").innerHTML = Object.entries(TABS).map(([k, t]) => {
     const n = records.filter(r => r.type === k).length;
-    return `<button class="${k === tab ? "on" : ""}" data-t="${k}">${t.label}<span>${n} ${n === 1 ? "registro" : "registros"}</span></button>`;
+    return `<button class="${k === tab ? "on" : ""}" data-t="${k}"><svg class="paw ti"><use href="#i-${k}"/></svg><b class="lg">${t.label}</b><b class="sm">${t.label.split(" ")[0]}</b><span>${n} ${n === 1 ? "registro" : "registros"}</span></button>`;
   }).join("");
   $("tabs").querySelectorAll("button").forEach(b => b.onclick = () => { tab = b.dataset.t; fresh = true; renderContent(); });
   renderPanel();
@@ -540,6 +687,9 @@ function status(next) {
 
 function renderPanel() {
   const T = TABS[tab], isV = tab === "vacina", isW = tab === "peso";
+  const vlist = isV ? vacList((pets.find(x => x.id === petId) || {}).species) : [];
+  const nameChips = isV ? `<div class="chips" style="margin:0 0 8px">${vlist.map((v, i) => `<button type="button" class="chip" data-v="${i}">${esc(v.n)}</button>`).join("")}</div>`
+    : tab === "antipulgas" ? `<div class="chips" id="prods" style="margin:0 0 8px">${prodBtns()}</div>` : "";
   const list = records.filter(r => r.type === tab).sort((a, b) => b.date.localeCompare(a.date));
   const lat = new Set(), sn = new Set();
   list.forEach(r => { const k = r.name.trim().toLowerCase(); if (!sn.has(k)) { sn.add(k); lat.add(r.id); } });
@@ -548,11 +698,13 @@ function renderPanel() {
   $("panel").className = "panel" + (fresh ? " pop" : ""); fresh = false;
   $("panel").innerHTML = `
     <h3>${T.title}</h3><p class="sub">${T.sub}</p>
+    ${isV ? scheduleHtml(pets.find(x => x.id === petId)) : ""}
     <form id="rf"><div class="grid">
-      ${isW ? `<div class="field"><label>Peso (kg)</label><input id="rn" type="number" step="0.01" min="0.01" max="500" inputmode="decimal" required placeholder="Ex.: 12.5"></div>` : `<div class="field full"><label>${T.name}</label><input id="rn" required maxlength="60" placeholder="${T.ph}"></div>`}
+      ${isW ? `<div class="field"><label>Peso (kg)</label><input id="rn" type="number" step="0.01" min="0.01" max="500" inputmode="decimal" required placeholder="Ex.: 12.5"></div>` : `<div class="field full"><label>${T.name}</label>${nameChips}<input id="rn" required maxlength="60" placeholder="${T.ph}"></div>`}
       <div class="field"><label>${T.d1}</label><input id="rd" type="date" required value="${today()}"></div>
       ${isW ? `<input id="rx" type="hidden">` : `<div class="field"><label>${T.d2}</label><input id="rx" type="date" ${isV ? "required" : ""}>
-        ${isV ? `<p class="hint" id="rh">Sugerida: 21 dias depois. Você pode alterar.</p>` : ""}</div>`}
+        <div class="chips" style="margin:8px 0 0">${QUICK[tab].map(([l, k]) => `<button type="button" class="chip" data-q="${k}">${l}</button>`).join("")}</div>
+        ${isV || tab === "antipulgas" ? `<p class="hint" id="rh"></p>` : ""}</div>`}
       <div class="field full"><label>Observações (opcional)</label><input id="ro" maxlength="200" placeholder="Lote, veterinário, peso..."></div>
     </div><button class="btn">Adicionar</button></form>
     <div class="list"><h4>Histórico</h4>
@@ -564,14 +716,45 @@ function renderPanel() {
           <button class="x" title="Excluir" data-id="${r.id}">&times;</button>
         </div>`).join("") : `<div class="none">Nada por aqui ainda.</div>`}
     </div>`;
-  const rd = $("rd"), rx = $("rx"); let manual = false;
-  const sync = () => { if (isV && !manual && rd.value) rx.value = addDays(rd.value, 21); };
+  const rd = $("rd"), rx = $("rx"), rn = $("rn"); let manual = false, curStep = "", curDays = 0, curProd = "";
+  const sync = () => {
+    if (manual || !rd.value) return;
+    if (isV) { const sg = suggestVac(rn.value, rd.value, curStep); rx.value = sg.d; $("rh").textContent = sg.why; }
+    else if (tab === "antipulgas" && curDays) { rx.value = addDays(rd.value, curDays); $("rh").textContent = `Sugerida: ${curDays} dias depois (padrão do produto). Você pode alterar.`; }
+  };
+  const markV = () => { const i = matchVac(rn.value, vlist); $("panel").querySelectorAll("[data-v]").forEach(b => b.classList.toggle("on", Number(b.dataset.v) === i)); };
   rd.oninput = sync; rx.oninput = () => { manual = true; };
+  rn.oninput = () => { if (curProd && !rn.value.startsWith(curProd)) curDays = 0; markV(); sync(); };
+  $("panel").querySelectorAll("[data-v]").forEach(b => b.onclick = () => {
+    const cur = matchVac(rn.value, vlist), rest = cur >= 0 ? rn.value.trim().slice(vlist[cur].n.length).trim() : rn.value.trim();
+    rn.value = vlist[b.dataset.v].n + (rest ? " " + rest : " "); rn.focus(); markV(); sync();
+  });
+  if (tab === "antipulgas") $("prods").onclick = e => {
+    const b = e.target.closest("[data-prod]"); if (!b) return;
+    const it = CAT[b.dataset.prod]; if (!it) return;
+    const apply = m => { rn.value = m ? `${it.n} ${m}` : it.n; curProd = it.n; curDays = it.d || 0; manual = false; sync(); rn.focus(); };
+    if (it.m.length) askModel(it, apply); else apply("");
+  };
+  $("panel").querySelectorAll("[data-q]").forEach(b => b.onclick = () => {
+    if (!rd.value) return;
+    const k = b.dataset.q, n = Number(k.slice(1));
+    rx.value = k[0] === "d" ? addDays(rd.value, n) : addMonths(rd.value, k[0] === "m" ? n : 12 * n);
+    manual = true; if ($("rh")) $("rh").textContent = "Data escolhida por você.";
+  });
+  $("panel").querySelectorAll("[data-step]").forEach(b => b.onclick = () => {
+    const st = PUPPY.find(x => x.k === b.dataset.step);
+    pending = { tab: st.tab, name: st.name, step: st.k };
+    if (tab !== st.tab) { tab = st.tab; fresh = true; renderContent(); } else renderPanel();
+  });
+  if (pending && pending.tab === tab) {
+    rn.value = pending.name; curStep = pending.step; pending = null;
+    $("rf").scrollIntoView({ behavior: "smooth", block: "center" }); rn.focus();
+  }
   sync();
   $("rf").onsubmit = async e => {
     e.preventDefault();
     const raw = $("rn").value.trim(), kg = isW ? Number(raw) : 0;
-    const rec = { type: tab, name: kg ? `${String(kg).replace(".", ",")} kg` : raw, ...(kg ? { kg } : {}), date: rd.value, nextDate: rx.value || "", notes: $("ro").value.trim() };
+    const rec = { type: tab, name: kg ? `${String(kg).replace(".", ",")} kg` : raw, ...(kg ? { kg } : {}), ...(curStep ? { step: curStep } : {}), date: rd.value, nextDate: rx.value || "", notes: $("ro").value.trim() };
     const p = pets.find(x => x.id === petId), id = petId, prev = records;
     await addDoc(collection(db, "users", uid, "pets", id, "records"), { ...rec, createdAt: serverTimestamp() });
     await pushIdx(id, p, prev.concat([rec]));
@@ -684,7 +867,7 @@ function admRender() {
     res.innerHTML = l.slice(0, shown).map(p => {
       const o = A.u[p.o] || {}, late = Object.keys(LBL).filter(k => isLate(p, k));
       const bd = late.length ? late.map(k => `<span class="badge b-late">${LBL[k]}</span>`).join("") : (Object.keys(LBL).some(k => p.c && p.c[k]) ? `<span class="badge b-ok">Em dia</span>` : `<span class="badge b-soon">Sem registros</span>`);
-      return `<div class="item"><div class="info"><svg class="paw" style="font-size:19px;vertical-align:-4px;color:var(--green)"><use href="#${ico(p.sp)}"/></svg> <b>${esc(p.name)}</b> <span class="brandtag">· ${esc(p.sp)}</span>
+      return `<div class="item"><div class="info">${petIco(p.sp, 18)} <b>${esc(p.name)}</b> <span class="brandtag">· ${esc(p.sp)}</span>
         <div class="note">Tutor: ${esc(o.name || "?")} · ${tel(o)}</div><div class="badges">${bd}</div>${waBtns(p)}</div><button class="btn soft" data-pet="${p.id}">Ver</button></div>`;
     }).join("") + more(l) || `<div class="none">Nenhum animal encontrado.</div>`;
   }
@@ -707,9 +890,9 @@ async function openPet(id) {
 
 /* ---------- mensagens de WhatsApp ---------- */
 const DEF = {
-  vacina: "Olá, {tutor}! Aqui é da Agro do Jair. A vacina de {pet} estava prevista para {data} e já passou. Vamos agendar a revacinação?",
-  vermifugo: "Olá, {tutor}! Aqui é da Agro do Jair. O vermífugo de {pet} estava previsto para {data} e já passou. Vamos manter a vermifugação em dia?",
-  antipulgas: "Olá, {tutor}! Aqui é da Agro do Jair. O antipulgas e carrapatos de {pet} estava previsto para {data} e já passou. Vamos renovar a proteção?"
+  vacina: "Olá, {tutor}! Aqui é da Carteirinha Pet. A vacina de {pet} estava prevista para {data} e já passou. Vamos agendar a revacinação?",
+  vermifugo: "Olá, {tutor}! Aqui é da Carteirinha Pet. O vermífugo de {pet} estava previsto para {data} e já passou. Vamos manter a vermifugação em dia?",
+  antipulgas: "Olá, {tutor}! Aqui é da Carteirinha Pet. O antipulgas e carrapatos de {pet} estava previsto para {data} e já passou. Vamos renovar a proteção?"
 };
 const WL = { vacina: "vacina", vermifugo: "vermífugo", antipulgas: "antipulgas" };
 const msgOf = k => (A.m && A.m[k]) || DEF[k];
@@ -730,8 +913,48 @@ function renderMsgs() {
   $("aPanel").innerHTML = `<h3 style="font-family:Fredoka,sans-serif;font-weight:500;color:var(--green);font-size:22px;margin-bottom:4px">Mensagens do WhatsApp</h3>
     <p class="sub" style="color:var(--brown2);font-size:14px;margin:0 0 18px">Uma mensagem para cada tipo de atraso. Use {tutor}, {pet} e {data} (data prevista) no texto.</p>`
     + Object.keys(LBL).map(k => `<div class="field"><label>${LBL[k]}</label><textarea id="m_${k}" rows="3" maxlength="500">${esc(msgOf(k))}</textarea></div>`).join("")
-    + `<div class="row" style="justify-content:flex-start"><button class="btn" id="mSave">Salvar mensagens</button><button class="btn ghost" id="mDef">Restaurar padrão</button></div><p class="hint" id="mOk"></p>`;
+    + `<div class="row" style="justify-content:flex-start"><button class="btn" id="mSave">Salvar mensagens</button><button class="btn ghost" id="mDef">Restaurar padrão</button></div><p class="hint" id="mOk"></p>
+    <h3 style="font-family:Fredoka,sans-serif;font-weight:500;color:var(--green);font-size:22px;margin:28px 0 4px">Produtos antipulgas e carrapatos</h3>
+    <p class="sub" style="color:var(--brown2);font-size:14px;margin:0 0 12px">Cadastre o produto, os modelos (opcional, separados por vírgula) e depois de quantos dias repetir. Os tutores veem botões com estes produtos e também podem digitar o próprio.</p>
+    <div id="catRows"></div>
+    <div class="row" style="justify-content:flex-start"><button class="btn soft" id="cAdd" type="button">Adicionar produto</button><button class="btn" id="cSave">Salvar lista</button></div><p class="hint" id="cOk"></p>
+    <h3 style="font-family:Fredoka,sans-serif;font-weight:500;color:var(--green);font-size:22px;margin:28px 0 4px">Vacinas (botões do formulário)</h3>
+    <p class="sub" style="color:var(--brown2);font-size:14px;margin:0 0 12px">Para cada vacina, informe os dias entre uma dose e outra (365 = 1 ano). A antirrábica sempre usa o prazo cadastrado aqui, em qualquer idade. Nas demais, as duas primeiras doses seguem este prazo e depois a revacinação é anual; cães com mais de 1 ano são sempre anuais.</p>
+    <h4 class="sec">Cães</h4><div id="vacCao"></div>
+    <div class="row" style="justify-content:flex-start"><button class="btn soft" type="button" id="vAddCao">Adicionar vacina</button></div>
+    <h4 class="sec">Gatos</h4><div id="vacGato"></div>
+    <div class="row" style="justify-content:flex-start"><button class="btn soft" type="button" id="vAddGato">Adicionar vacina</button></div>
+    <div class="row" style="justify-content:flex-start;margin-top:14px"><button class="btn" id="vSave">Salvar vacinas</button></div><p class="hint" id="vOk"></p>`;
   $("mDef").onclick = () => Object.keys(LBL).forEach(k => $("m_" + k).value = DEF[k]);
+  const catRow = (it = { n: "", m: [], d: "" }) => `<div class="crow"><input class="cn" placeholder="Produto (ex.: Credeli)" maxlength="60" value="${esc(it.n)}"><input class="cm" placeholder="Modelos, separados por vírgula (opcional)" maxlength="200" value="${esc((it.m || []).join(", "))}"><input class="cd" type="number" min="1" max="365" placeholder="Dias" value="${it.d || ""}"><button type="button" class="x" title="Remover">&times;</button></div>`;
+  $("catRows").innerHTML = CAT.map(c => catRow(c)).join("");
+  $("cAdd").onclick = () => $("catRows").insertAdjacentHTML("beforeend", catRow());
+  $("catRows").onclick = e => { const b = e.target.closest(".x"); if (b) b.closest(".crow").remove(); };
+  $("cSave").onclick = async () => {
+    const items = [...$("catRows").querySelectorAll(".crow")].map(w => ({
+      n: w.querySelector(".cn").value.trim().slice(0, 60),
+      m: w.querySelector(".cm").value.split(",").map(x => x.trim().slice(0, 40)).filter(Boolean).slice(0, 10),
+      d: Math.min(365, Math.max(0, parseInt(w.querySelector(".cd").value) || 0))
+    })).filter(x => x.n).slice(0, 100);
+    try {
+      await setDoc(doc(db, "config", "antipulgas"), { items, updatedAt: serverTimestamp() });
+      CAT = items; localStorage.setItem("pet_cat_v1", JSON.stringify({ at: Date.now(), items })); $("cOk").textContent = "Lista salva.";
+    } catch (e) { $("cOk").textContent = "Não foi possível salvar."; }
+  };
+  const vRow = (it = { n: "", d: "" }) => `<div class="crow"><input class="vn" placeholder="Vacina (ex.: V10)" maxlength="40" value="${esc(it.n)}"><input class="vd" type="number" min="1" max="730" placeholder="Dias entre doses" value="${it.d || ""}"><button type="button" class="x" title="Remover">&times;</button></div>`;
+  [["Cao", "cao"], ["Gato", "gato"]].forEach(([id, k]) => {
+    $("vac" + id).innerHTML = VAC[k].map(v => vRow(v)).join("");
+    $("vAdd" + id).onclick = () => $("vac" + id).insertAdjacentHTML("beforeend", vRow());
+    $("vac" + id).onclick = e => { const b = e.target.closest(".x"); if (b) b.closest(".crow").remove(); };
+  });
+  $("vSave").onclick = async () => {
+    const rd = id => [...$("vac" + id).querySelectorAll(".crow")].map(w => ({ n: w.querySelector(".vn").value.trim().slice(0, 40), d: Math.min(730, Math.max(1, parseInt(w.querySelector(".vd").value) || 21)) })).filter(x => x.n).slice(0, 30);
+    const v = { cao: rd("Cao"), gato: rd("Gato") };
+    try {
+      await setDoc(doc(db, "config", "vacinas"), { ...v, updatedAt: serverTimestamp() });
+      VAC = v; localStorage.setItem("pet_vac_v1", JSON.stringify({ at: Date.now(), v })); $("vOk").textContent = "Vacinas salvas.";
+    } catch (e) { $("vOk").textContent = "Não foi possível salvar."; }
+  };
   $("mSave").onclick = async () => {
     const m = {}; Object.keys(LBL).forEach(k => m[k] = $("m_" + k).value.trim() || DEF[k]);
     try {
