@@ -2,6 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
+<script>(function(){var t=null;try{t=localStorage.getItem("pet_theme")}catch(e){}if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Carteirinha Pet</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -12,7 +13,7 @@
 <link rel="icon" type="image/png" href="icon-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--lime:#afd953;--green:#005e3a;--brown:#4c371a;--brown2:#674e2f;--cream:#ffe9de;--card:#fff8f3;--line:#ecd3c3}
+:root{--lime:#afd953;--green:#005e3a;--brown:#4c371a;--brown2:#674e2f;--cream:#ffe9de;--card:#fff8f3;--line:#ecd3c3;--gt:#005e3a;--b2s:#674e2f;--inp:#fff}
 *{box-sizing:border-box}
 body{margin:0;font-family:Nunito,sans-serif;background:var(--cream);color:var(--brown);min-height:100vh}
 h1,h2,h3,.brand{font-family:Fredoka,sans-serif;font-weight:500;margin:0}
@@ -23,8 +24,8 @@ button{font-family:inherit;cursor:pointer}
 .btn.soft{background:var(--lime);color:var(--green)}
 .btn.soft:hover{background:#c0e76a}
 .btn.ghost{background:transparent;color:var(--brown2);border:2px solid var(--line)}
-.btn.ghost:hover{background:#fff;color:var(--brown)}
-input,select,textarea{width:100%;font-family:inherit;font-size:15px;color:var(--brown);background:#fff;border:2px solid var(--line);border-radius:14px;padding:10px 14px;outline:0}
+.btn.ghost:hover{background:var(--inp);color:var(--brown)}
+input,select,textarea{width:100%;font-family:inherit;font-size:15px;color:var(--brown);background:var(--inp);border:2px solid var(--line);border-radius:14px;padding:10px 14px;outline:0}
 input:focus,select:focus,textarea:focus{border-color:var(--lime)}
 label{display:block;font-size:13px;font-weight:700;color:var(--brown2);margin:0 0 5px 4px}
 .field{margin-bottom:14px}
@@ -35,7 +36,7 @@ label{display:block;font-size:13px;font-weight:700;color:var(--brown2);margin:0 
 background:radial-gradient(circle at 15% 20%,rgba(175,217,83,.35) 0 90px,transparent 91px),radial-gradient(circle at 88% 85%,rgba(175,217,83,.3) 0 130px,transparent 131px),var(--cream)}
 .auth-card{background:var(--card);border-radius:32px;padding:34px 30px;width:100%;max-width:400px;box-shadow:0 10px 0 var(--lime),0 18px 40px rgba(76,55,26,.12);text-align:center}
 .logo{width:68px;height:68px;border-radius:50%;background:var(--green);color:var(--lime);display:grid;place-items:center;font-size:36px;margin:0 auto 12px}
-.auth-card h1{font-size:30px;color:var(--green)}
+.auth-card h1{font-size:30px;color:var(--gt)}
 .auth-card p{color:var(--brown2);margin:6px 0 20px}
 .seg{display:flex;background:var(--cream);border-radius:999px;padding:4px;margin-bottom:18px}
 .seg button{flex:1;border:0;background:transparent;border-radius:999px;padding:9px;font-weight:700;color:var(--brown2)}
@@ -43,7 +44,7 @@ background:radial-gradient(circle at 15% 20%,rgba(175,217,83,.35) 0 90px,transpa
 .auth-card form{text-align:left}
 .or{display:flex;align-items:center;gap:10px;color:var(--brown2);font-size:13px;margin:16px 0}
 .or:before,.or:after{content:"";flex:1;height:2px;background:var(--line)}
-.gbtn{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;background:#fff;border:2px solid var(--line);border-radius:999px;padding:10px;font-weight:700;color:var(--brown)}
+.gbtn{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;background:var(--inp);border:2px solid var(--line);border-radius:999px;padding:10px;font-weight:700;color:var(--brown)}
 .gbtn:hover{border-color:var(--lime)}
 .err{color:#9a3412;background:#ffe4d6;border-radius:12px;padding:8px 12px;font-size:13px;margin-bottom:12px;text-align:left}
 
@@ -63,7 +64,7 @@ main{max-width:860px;margin:0 auto;padding:22px 16px 60px}
 .empty .logo{background:var(--lime);color:var(--green)}
 .hero{background:var(--card);border-radius:28px;padding:18px 22px;display:flex;align-items:center;gap:16px;margin-bottom:18px;box-shadow:0 5px 0 var(--line)}
 .hero .logo{margin:0;width:56px;height:56px;font-size:28px;flex:none}
-.hero h2{font-size:26px;color:var(--green)}
+.hero h2{font-size:26px;color:var(--gt)}
 .hero p{margin:2px 0 0;color:var(--brown2);font-size:14px}
 .hero .del{margin-left:auto;background:none;border:0;color:var(--brown2);text-decoration:underline;font-size:13px}
 nav.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;position:sticky;top:0;z-index:5;padding:8px 0;background:var(--cream);margin-bottom:10px}
@@ -72,17 +73,17 @@ nav.tabs button span{display:block;font-family:Nunito;font-size:12px;color:var(-
 nav.tabs button.on{background:var(--green);border-color:var(--green);color:#fff}
 nav.tabs button.on span{color:var(--lime)}
 .panel{background:var(--card);border-radius:28px;padding:22px;box-shadow:0 5px 0 var(--line)}
-.panel>h3{font-size:22px;color:var(--green);margin-bottom:4px}
+.panel>h3{font-size:22px;color:var(--gt);margin-bottom:4px}
 .panel>.sub{color:var(--brown2);font-size:14px;margin:0 0 18px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
 .full{grid-column:1/-1}
 .hint{font-size:12px;color:var(--brown2);margin:4px 0 0 4px}
 .list{margin-top:26px;display:grid;gap:12px}
 .list h4{font-family:Fredoka;font-weight:500;font-size:17px;margin:0;color:var(--brown2)}
-.item{background:#fff;border:2px solid var(--line);border-left:8px solid var(--lime);border-radius:20px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start}
-.item.late{border-left-color:var(--brown2)}
+.item{background:var(--inp);border:2px solid var(--line);border-left:8px solid var(--lime);border-radius:20px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start}
+.item.late{border-left-color:var(--b2s)}
 .item .info{flex:1;min-width:0}
-.item b{font-family:Fredoka;font-weight:500;font-size:18px;color:var(--green)}
+.item b{font-family:Fredoka;font-weight:500;font-size:18px;color:var(--gt)}
 .item .brandtag{color:var(--brown2);font-size:14px;font-weight:600}
 .dates{display:flex;gap:6px 18px;flex-wrap:wrap;font-size:14px;margin-top:6px}
 .dates span em{font-style:normal;color:var(--brown2);font-weight:600}
@@ -90,39 +91,39 @@ nav.tabs button.on span{color:var(--lime)}
 .badge{display:inline-block;border-radius:999px;padding:3px 11px;font-size:12px;font-weight:700;margin-top:8px}
 .b-ok{background:#e4f3bd;color:var(--green)}
 .b-soon{background:var(--lime);color:var(--green)}
-.b-late{background:var(--brown2);color:#fff}
+.b-late{background:var(--b2s);color:#fff}
 .x{background:none;border:0;color:var(--brown2);font-size:22px;line-height:1;padding:2px 6px;border-radius:8px}
 .x:hover{background:var(--cream)}
 .none{color:var(--brown2);text-align:center;padding:14px;font-size:14px}
 dialog{border:0;border-radius:28px;background:var(--card);color:var(--brown);padding:26px;width:min(400px,92vw);box-shadow:0 20px 60px rgba(76,55,26,.3)}
 dialog::backdrop{background:rgba(76,55,26,.45)}
-dialog h3{color:var(--green);font-size:22px;margin-bottom:16px}
+dialog h3{color:var(--gt);font-size:22px;margin-bottom:16px}
 .row{display:flex;gap:10px;justify-content:flex-end;margin-top:6px}
 @media(max-width:560px){.grid{grid-template-columns:1fr}nav.tabs button{font-size:14px;padding:10px 4px}#delPet{display:none}}
 
 #verify{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px}
 .stat{background:var(--card);border-radius:20px;padding:12px;text-align:center;box-shadow:0 4px 0 var(--line)}
-.stat b{display:block;font-family:Fredoka,sans-serif;font-size:26px;color:var(--green);font-weight:500}
+.stat b{display:block;font-family:Fredoka,sans-serif;font-size:26px;color:var(--gt);font-weight:500}
 .stat span{font-size:12px;color:var(--brown2);font-weight:700}
 nav.tabs.two{grid-template-columns:repeat(2,1fr)}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
 .chip{border:2px solid var(--line);background:var(--card);color:var(--brown);border-radius:999px;padding:4px 12px;font-weight:700;font-size:13px;transition:.2s}
-.chip.late{background:var(--brown2);border-color:var(--brown2);color:#fff}
+.chip.late{background:var(--b2s);border-color:var(--b2s);color:#fff}
 .chip:hover{background:var(--lime);border-color:var(--lime);color:var(--green);transform:translateY(-2px)}
-.tel{color:var(--green);font-weight:700;text-decoration:none}
+.tel{color:var(--gt);font-weight:700;text-decoration:none}
 .badges .badge{margin:6px 6px 0 0}
 .chip.wa{background:var(--green);border-color:var(--green);color:#fff}
 .chip.wa:hover{background:var(--lime);border-color:var(--lime);color:var(--green)}
 .more{display:block;margin:16px auto 0}
 #infoDlg{width:min(520px,94vw)}
 #idB{max-height:60vh;overflow:auto;margin-bottom:12px}
-.sec{font-family:Fredoka,sans-serif;font-weight:500;color:var(--green);margin:16px 0 4px;font-size:17px}
+.sec{font-family:Fredoka,sans-serif;font-weight:500;color:var(--gt);margin:16px 0 4px;font-size:17px}
 .rrow{padding:8px 0;border-bottom:2px dashed var(--line)}
 @media(max-width:560px){.stats{grid-template-columns:repeat(2,1fr)}}
 #tabs{grid-template-columns:repeat(4,1fr)}
-.sched{background:#fff;border:2px solid var(--line);border-radius:20px;padding:14px 16px;margin-bottom:18px}
-.sched h4{font-family:Fredoka,sans-serif;font-weight:500;color:var(--green);margin:0 0 4px;font-size:18px}
+.sched{background:var(--inp);border:2px solid var(--line);border-radius:20px;padding:14px 16px;margin-bottom:18px}
+.sched h4{font-family:Fredoka,sans-serif;font-weight:500;color:var(--gt);margin:0 0 4px;font-size:18px}
 .srow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-top:2px dashed var(--line);flex-wrap:wrap}
 .srow .badge{margin:0}
 /* animacoes */
@@ -186,13 +187,13 @@ nav.tabs button b{font-weight:500}
 .callout{display:flex;flex-direction:column;gap:3px;margin-top:10px;padding:13px 15px;border-radius:18px;background:var(--lime);color:var(--green);border:2px solid var(--green);box-shadow:0 4px 0 var(--green)}
 .callout b{font-family:Fredoka,sans-serif;font-weight:500;font-size:19px;line-height:1.2}
 .callout span{font-size:13px;font-weight:700;color:var(--brown)}
-.chip.vbtn{font-size:16px;padding:9px 20px;border:2px solid var(--green);color:var(--green);background:#fff;box-shadow:0 3px 0 var(--lime)}
+.chip.vbtn{font-size:16px;padding:9px 20px;border:2px solid var(--green);color:var(--gt);background:var(--inp);box-shadow:0 3px 0 var(--lime)}
 .chip.vbtn.on{background:var(--green);color:#fff;box-shadow:0 3px 0 #003d26}
-input[readonly]{background:var(--cream);font-weight:700;color:var(--green)}
+input[readonly]{background:var(--cream);font-weight:700;color:var(--gt)}
 .pill{display:inline-block;background:var(--cream);border-radius:999px;padding:3px 12px;font-size:13px;font-weight:700;color:var(--brown2);margin:6px 6px 0 0}
 .hero .del{border:2px solid var(--line);border-radius:999px;padding:6px 14px;text-decoration:none}
 .bn{position:absolute;top:-6px;right:-4px;background:var(--lime);color:var(--green);border-radius:999px;font-size:11px;font-weight:800;padding:1px 6px}
-.chip.nt{background:var(--brown2);border-color:var(--brown2);color:#fff}
+.chip.nt{background:var(--b2s);border-color:var(--b2s);color:#fff}
 @media(max-width:560px){
   #who,#bell .bt{display:none}
   .brand{font-size:19px}
@@ -205,7 +206,28 @@ input[readonly]{background:var(--cream);font-weight:700;color:var(--green)}
 }
 input[type=checkbox]{width:auto;padding:0;margin-top:3px;accent-color:var(--green)}
 .ck{display:flex;gap:8px;align-items:flex-start;font-weight:600;color:var(--brown2);font-size:13px;margin:0 0 4px}
-.ck a,dialog a:not(.btn){color:var(--green);font-weight:700}
+.ck a,dialog a:not(.btn){color:var(--gt);font-weight:700}
+.b-idle{background:#f1e3d8;color:var(--brown2)}
+.tglx{position:absolute;top:14px;right:14px;z-index:2;width:44px;height:44px;display:grid;place-items:center;padding:0;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--brown2);cursor:pointer;transition:transform .2s}
+.tglx:hover{transform:rotate(-12deg) scale(1.06)}
+.tglx .paw{font-size:20px}
+.tglh{padding:8px 12px!important}
+@media(prefers-reduced-motion:no-preference){html.tt *,html.tt *:before,html.tt *:after{transition:background-color .35s,color .35s,border-color .35s,box-shadow .35s!important}}
+/* ---------- modo escuro ---------- */
+html[data-theme="dark"]{--cream:#1d1510;--card:#2b2017;--line:#4c371a;--brown:#ffe9de;--brown2:#d4b9a3;--gt:#afd953;--inp:#241a12;color-scheme:dark}
+html[data-theme="dark"] input::placeholder,html[data-theme="dark"] textarea::placeholder{color:#9a8470}
+html[data-theme="dark"] .b-idle{background:#3b2c1d}
+html[data-theme="dark"] .b-ok{background:rgba(175,217,83,.18);color:var(--gt)}
+html[data-theme="dark"] .err{background:#4a2a1a;color:#ffb899}
+html[data-theme="dark"] .callout{background:#33401d;color:var(--gt);border-color:var(--lime);box-shadow:0 4px 0 var(--green)}
+html[data-theme="dark"] .chip.vbtn,html[data-theme="dark"] .chip.vbtn.on{border-color:var(--lime)}
+html[data-theme="dark"] .mbtn{box-shadow:0 5px 0 #6b8a2a}
+html[data-theme="dark"] .bgpaw{opacity:.16}
+html[data-theme="dark"] .auth-card{box-shadow:0 10px 0 var(--green),0 18px 40px rgba(0,0,0,.45)}
+html[data-theme="dark"] #auth{background:radial-gradient(circle at 15% 20%,rgba(175,217,83,.12) 0 90px,transparent 91px),radial-gradient(circle at 88% 85%,rgba(175,217,83,.1) 0 130px,transparent 131px),var(--cream)}
+html[data-theme="dark"] dialog{box-shadow:0 20px 60px rgba(0,0,0,.6);border:2px solid var(--line)}
+html[data-theme="dark"] dialog::backdrop{background:rgba(0,0,0,.6)}
+html[data-theme="dark"] #tabs{box-shadow:0 -6px 18px rgba(0,0,0,.4)}
 </style>
 </head>
 <body>
@@ -217,10 +239,13 @@ input[type=checkbox]{width:auto;padding:0;margin-top:3px;accent-color:var(--gree
 <symbol id="i-vermifugo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></symbol>
 <symbol id="i-antipulgas" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></symbol>
 <symbol id="i-peso" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></symbol>
-<symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol></svg>
+<symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol></svg>
 
 <!-- LOGIN -->
-<section id="auth"><svg class="paw bgpaw" style="left:8%;top:12%;font-size:46px;--r:-20deg;animation-delay:-0s"><use href="#paw"/></svg><svg class="paw bgpaw" style="left:80%;top:10%;font-size:34px;--r:25deg;animation-delay:-2s"><use href="#paw"/></svg><svg class="paw bgpaw" style="left:88%;top:58%;font-size:54px;--r:15deg;animation-delay:-4s"><use href="#paw"/></svg><svg class="paw bgpaw" style="left:6%;top:72%;font-size:40px;--r:-10deg;animation-delay:-1s"><use href="#paw"/></svg><svg class="paw bgpaw" style="left:45%;top:88%;font-size:30px;--r:30deg;animation-delay:-3s"><use href="#paw"/></svg><svg class="paw bgpaw" style="left:60%;top:6%;font-size:26px;--r:-30deg;animation-delay:-5s"><use href="#paw"/></svg>
+<section id="auth">
+<button class="tglx" id="themeBtn2" type="button" title="Tema claro/escuro" aria-label="Alternar tema claro e escuro"><svg class="paw"><use href="#i-moon"/></svg></button><svg class="paw bgpaw" style="left:8%;top:12%;font-size:46px;--r:-20deg;animation-delay:-0s"><use href="#paw"/></svg><svg class="paw bgpaw" style="left:80%;top:10%;font-size:34px;--r:25deg;animation-delay:-2s"><use href="#paw"/></svg><svg class="paw bgpaw" style="left:88%;top:58%;font-size:54px;--r:15deg;animation-delay:-4s"><use href="#paw"/></svg><svg class="paw bgpaw" style="left:6%;top:72%;font-size:40px;--r:-10deg;animation-delay:-1s"><use href="#paw"/></svg><svg class="paw bgpaw" style="left:45%;top:88%;font-size:30px;--r:30deg;animation-delay:-3s"><use href="#paw"/></svg><svg class="paw bgpaw" style="left:60%;top:6%;font-size:26px;--r:-30deg;animation-delay:-5s"><use href="#paw"/></svg>
   <div class="auth-card">
     <div class="logo"><svg class="paw"><use href="#paw"/></svg></div>
     <h1>Carteirinha Pet</h1>
@@ -243,7 +268,7 @@ input[type=checkbox]{width:auto;padding:0;margin-top:3px;accent-color:var(--gree
       <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.9 2.4 30.4 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.9-6.1C.9 16.4 0 20.1 0 24s.9 7.6 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.9 2.3-8.4 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
       Continuar com Google
     </button>
-    <p style="margin:16px 0 0;font-size:12px;color:var(--brown2)">Ao entrar, você concorda com a <a href="privacidade.html" target="_blank" rel="noopener" style="color:var(--green);font-weight:700">Política de Privacidade</a>.</p>
+    <p style="margin:16px 0 0;font-size:12px;color:var(--brown2)">Ao entrar, você concorda com a <a href="privacidade.html" target="_blank" rel="noopener" style="color:var(--gt);font-weight:700">Política de Privacidade</a>.</p>
   </div>
 </section>
 
@@ -266,6 +291,7 @@ input[type=checkbox]{width:auto;padding:0;margin-top:3px;accent-color:var(--gree
   <header>
     <div class="brand"><svg class="paw"><use href="#paw"/></svg>Carteirinha Pet</div>
     <span id="who" style="font-size:14px;opacity:.85"></span>
+    <button class="btn ghost tglh" id="themeBtn" type="button" title="Tema claro/escuro" aria-label="Alternar tema claro e escuro"><svg class="paw" style="font-size:18px;vertical-align:-3px"><use href="#i-moon"/></svg></button>
     <button class="btn ghost" id="bell" style="position:relative"><svg class="paw" style="font-size:18px;vertical-align:-3px"><use href="#i-bell"/></svg><span class="bt"> Avisos</span><span id="bellN" class="bn hidden">0</span></button>
     <button class="btn ghost hidden" id="admBtn">Administração</button>
     <button class="btn ghost" id="out">Sair</button>
@@ -277,7 +303,7 @@ input[type=checkbox]{width:auto;padding:0;margin-top:3px;accent-color:var(--gree
     </div>
     <div id="empty" class="empty hidden">
       <div class="logo"><svg class="paw"><use href="#paw"/></svg></div>
-      <h2 style="color:var(--green)">Vamos começar?</h2>
+      <h2 style="color:var(--gt)">Vamos começar?</h2>
       <p>Cadastre seu primeiro pet para montar a carteirinha dele.</p>
       <button class="btn" onclick="petDlg.showModal()">Cadastrar pet</button>
     </div>
@@ -315,7 +341,7 @@ input[type=checkbox]{width:auto;padding:0;margin-top:3px;accent-color:var(--gree
   <div id="delErr" class="err hidden"></div>
   <div class="field hidden" id="delPwF"><label>Sua senha</label><input id="delPw" type="password" autocomplete="current-password"></div>
   <div class="field"><label>Digite EXCLUIR para confirmar</label><input id="delTxt" autocomplete="off"></div>
-  <div class="row"><button type="button" class="btn ghost" id="delNo">Cancelar</button><button type="button" class="btn" id="delGo" style="background:var(--brown2)" disabled>Excluir tudo</button></div>
+  <div class="row"><button type="button" class="btn ghost" id="delNo">Cancelar</button><button type="button" class="btn" id="delGo" style="background:var(--b2s)" disabled>Excluir tudo</button></div>
 </dialog>
 
 <dialog id="instDlg">
@@ -714,10 +740,10 @@ function scheduleHtml(p) {
   const rows = PUPPY.map(s => {
     const due = addDays(p.birth, s.w * 7), rec = doneFor(s.k), locked = (s.k === "poli2" || s.k === "poli3") && !first && !rec;
     const tag = rec ? `<span class="badge b-ok">Feito em ${fmt(rec.date)}</span>`
-      : locked ? `<span class="badge" style="background:#f1e3d8;color:var(--brown2)">Aguardando 1ª dose</span>`
+      : locked ? `<span class="badge b-idle">Aguardando 1ª dose</span>`
       : due < t ? `<span class="badge b-late">Atrasada</span>`
       : due <= lim ? `<span class="badge b-soon">Em breve</span>`
-      : `<span class="badge" style="background:#f1e3d8;color:var(--brown2)">Programada</span>`;
+      : `<span class="badge b-idle">Programada</span>`;
     return `<div class="srow"><div><b>${s.label}</b><div class="note">${s.w} semanas · ${fmt(due)}</div></div><div>${tag}${rec || locked ? "" : `<button type="button" class="chip" data-step="${s.k}" style="margin-left:8px">Registrar</button>`}</div></div>`;
   }).join("");
   return `<div class="sched"><h4>Cronograma do filhote</h4><p class="hint" style="margin:0 0 6px">Datas calculadas a partir do nascimento.</p>${rows}</div>`;
@@ -993,15 +1019,15 @@ function openWa(v) {
 }
 $("idB").onclick = e => { const w = e.target.closest("[data-wa]"); if (w) openWa(w.dataset.wa); const nt = e.target.closest("[data-nt]"); if (nt) sendNotice(nt.dataset.nt, false); };
 function renderMsgs() {
-  $("aPanel").innerHTML = `<h3 style="font-family:Fredoka,sans-serif;font-weight:500;color:var(--green);font-size:22px;margin-bottom:4px">Mensagens do WhatsApp</h3>
+  $("aPanel").innerHTML = `<h3 style="font-family:Fredoka,sans-serif;font-weight:500;color:var(--gt);font-size:22px;margin-bottom:4px">Mensagens do WhatsApp</h3>
     <p class="sub" style="color:var(--brown2);font-size:14px;margin:0 0 18px">Uma mensagem para cada tipo de atraso. Use {tutor}, {pet} e {data} (data prevista) no texto.</p>`
     + Object.keys(LBL).map(k => `<div class="field"><label>${LBL[k]}</label><textarea id="m_${k}" rows="3" maxlength="500">${esc(msgOf(k))}</textarea></div>`).join("")
     + `<div class="row" style="justify-content:flex-start"><button class="btn" id="mSave">Salvar mensagens</button><button class="btn ghost" id="mDef">Restaurar padrão</button></div><p class="hint" id="mOk"></p>
-    <h3 style="font-family:Fredoka,sans-serif;font-weight:500;color:var(--green);font-size:22px;margin:28px 0 4px">Produtos antipulgas e carrapatos</h3>
+    <h3 style="font-family:Fredoka,sans-serif;font-weight:500;color:var(--gt);font-size:22px;margin:28px 0 4px">Produtos antipulgas e carrapatos</h3>
     <p class="sub" style="color:var(--brown2);font-size:14px;margin:0 0 12px">Cadastre o produto, os modelos (opcional, separados por vírgula) e depois de quantos dias repetir. Os tutores veem botões com estes produtos e também podem digitar o próprio.</p>
     <div id="catRows"></div>
     <div class="row" style="justify-content:flex-start"><button class="btn soft" id="cAdd" type="button">Adicionar produto</button><button class="btn" id="cSave">Salvar lista</button></div><p class="hint" id="cOk"></p>
-    <h3 style="font-family:Fredoka,sans-serif;font-weight:500;color:var(--green);font-size:22px;margin:28px 0 4px">Vacinas (botões do formulário)</h3>
+    <h3 style="font-family:Fredoka,sans-serif;font-weight:500;color:var(--gt);font-size:22px;margin:28px 0 4px">Vacinas (botões do formulário)</h3>
     <p class="sub" style="color:var(--brown2);font-size:14px;margin:0 0 12px">Para cada vacina, informe os dias entre uma dose e outra (365 = 1 ano). A antirrábica sempre usa o prazo cadastrado aqui, em qualquer idade. Nas demais, as duas primeiras doses seguem este prazo e depois a revacinação é anual; cães com mais de 1 ano são sempre anuais.</p>
     <h4 class="sec">Cães</h4><div id="vacCao"></div>
     <div class="row" style="justify-content:flex-start"><button class="btn soft" type="button" id="vAddCao">Adicionar vacina</button></div>
@@ -1158,6 +1184,20 @@ async function sendAll() {
   let ok = 0; for (const p of lastLate) if (await sendNotice(p.id, true)) ok++;
   alert(`${ok} notificações enviadas.`);
 }
+
+/* ---------- tema claro/escuro ---------- */
+function setTheme(t, save, anim) {
+  const h = document.documentElement;
+  if (anim) h.classList.add("tt");
+  h.dataset.theme = t;
+  if (save) { try { localStorage.setItem("pet_theme", t); } catch (e) {} }
+  document.querySelectorAll(".tglh use,.tglx use").forEach(u => u.setAttribute("href", t === "dark" ? "#i-sun" : "#i-moon"));
+  if (anim) setTimeout(() => h.classList.remove("tt"), 450);
+}
+const toggleTheme = () => setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark", true, true);
+$("themeBtn").onclick = toggleTheme; $("themeBtn2").onclick = toggleTheme;
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", e => { if (!localStorage.getItem("pet_theme")) setTheme(e.matches ? "dark" : "light", false, true); });
+setTheme(document.documentElement.dataset.theme || "light");
 
 /* ---------- LGPD: consentimento, conta, exportação ---------- */
 function askConsent(u, d) {

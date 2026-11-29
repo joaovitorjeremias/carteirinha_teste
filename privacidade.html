@@ -2,11 +2,12 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
+<script>(function(){var t=null;try{t=localStorage.getItem("pet_theme")}catch(e){}if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Política de Privacidade e Termos de Uso · Carteirinha Pet</title>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--lime:#afd953;--green:#005e3a;--brown:#4c371a;--brown2:#674e2f;--cream:#ffe9de;--card:#fff8f3;--line:#ecd3c3}
+:root{--lime:#afd953;--green:#005e3a;--brown:#4c371a;--brown2:#674e2f;--cream:#ffe9de;--card:#fff8f3;--line:#ecd3c3;--gt:#005e3a}
 *{box-sizing:border-box}
 body{margin:0;font-family:Nunito,sans-serif;background:var(--cream);color:var(--brown);line-height:1.6}
 header{background:var(--green);color:#fff;padding:18px 22px;border-radius:0 0 28px 28px}
@@ -15,15 +16,17 @@ h1,h2{font-family:Fredoka,sans-serif;font-weight:500}
 h1{margin:6px 0 0;font-size:26px}
 main{max-width:760px;margin:0 auto;padding:22px 16px 60px}
 section{background:var(--card);border-radius:22px;padding:18px 22px;margin-bottom:14px;box-shadow:0 4px 0 var(--line)}
-h2{color:var(--green);font-size:20px;margin:0 0 8px}
+h2{color:var(--gt);font-size:20px;margin:0 0 8px}
 p,li{font-size:15px}
 ul{padding-left:20px;margin:6px 0}
-a{color:var(--green);font-weight:700}
+a{color:var(--gt);font-weight:700}
 .meta{color:var(--brown2);font-size:13px}
 table{border-collapse:collapse;width:100%;font-size:14px}
 td,th{border:2px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
 th{background:var(--cream)}
 .table-wrap{overflow-x:auto}
+html[data-theme="dark"]{--cream:#1d1510;--card:#2b2017;--line:#4c371a;--brown:#ffe9de;--brown2:#d4b9a3;--gt:#afd953;color-scheme:dark}
+header a{color:var(--lime)!important}
 </style>
 </head>
 <body>
@@ -130,8 +133,8 @@ th{background:var(--cream)}
 </main>
 <script>
 // Preencha estes dois dados antes de publicar:
-var CONTROLADOR = "Agro do Jair (CNPJ 17.531.414/0001-00)";
-var CONTATO = "contato@agrodojair.com";
+var CONTROLADOR = "Agro do Jair (CNPJ 17.531.414/0001-40)";
+var CONTATO = "contatoagrodojair@gmail.com";
 document.querySelectorAll(".ctrl").forEach(function (e) { e.textContent = CONTROLADOR; });
 document.querySelectorAll(".mail").forEach(function (e) { e.textContent = CONTATO; e.href = "mailto:" + CONTATO; });
 </script>
