@@ -203,6 +203,9 @@ input[readonly]{background:var(--cream);font-weight:700;color:var(--green)}
   .hero>div:nth-child(2){flex:1;min-width:0}
   .hero #editPet{order:3;width:100%;margin-left:0!important;padding:9px;text-align:center}
 }
+input[type=checkbox]{width:auto;padding:0;margin-top:3px;accent-color:var(--green)}
+.ck{display:flex;gap:8px;align-items:flex-start;font-weight:600;color:var(--brown2);font-size:13px;margin:0 0 4px}
+.ck a,dialog a:not(.btn){color:var(--green);font-weight:700}
 </style>
 </head>
 <body>
@@ -232,6 +235,7 @@ input[readonly]{background:var(--cream);font-weight:700;color:var(--green)}
       <div class="field su hidden"><label>Telefone (com DDD)</label><input id="ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="(51) 99999-9999"></div>
       <div class="field"><label>E-mail</label><input id="em" type="email" required autocomplete="email"></div>
       <div class="field"><label>Senha</label><input id="pw" type="password" minlength="6" required autocomplete="current-password"></div>
+      <div class="field su hidden"><label class="ck"><input id="cons" type="checkbox"><span>Li e aceito a <a href="privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>.</span></label></div>
       <button class="btn" style="width:100%" id="authBtn">Entrar</button>
     </form>
     <div class="or">ou</div>
@@ -239,6 +243,7 @@ input[readonly]{background:var(--cream);font-weight:700;color:var(--green)}
       <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.9 2.4 30.4 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.9-6.1C.9 16.4 0 20.1 0 24s.9 7.6 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.9 2.3-8.4 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
       Continuar com Google
     </button>
+    <p style="margin:16px 0 0;font-size:12px;color:var(--brown2)">Ao entrar, você concorda com a <a href="privacidade.html" target="_blank" rel="noopener" style="color:var(--green);font-weight:700">Política de Privacidade</a>.</p>
   </div>
 </section>
 
@@ -286,7 +291,7 @@ input[readonly]{background:var(--cream);font-weight:700;color:var(--green)}
       <nav class="tabs" id="tabs"></nav>
       <div class="panel" id="panel"></div>
     </div>
-    <p style="text-align:center;margin-top:34px"><button id="delAcc" style="background:none;border:0;color:var(--brown2);text-decoration:underline;font-size:13px">Excluir minha conta</button></p>
+    <p style="text-align:center;margin-top:34px"><button id="delAcc" style="background:none;border:0;color:var(--brown2);text-decoration:underline;font-size:13px">Minha conta e privacidade</button></p>
   </main>
   <main id="admin" class="hidden">
     <div class="hero">
@@ -321,6 +326,28 @@ input[readonly]{background:var(--cream);font-weight:700;color:var(--green)}
   <div class="row"><button type="button" class="btn ghost" id="instNo">Agora não</button><button type="button" class="btn" id="instGo">Instalar</button></div>
 </dialog>
 
+<dialog id="consDlg">
+  <h3>Antes de continuar</h3>
+  <p style="color:var(--brown2);font-size:14px;margin:0 0 14px">Para usar a Carteirinha Pet, precisamos do seu aceite à <a href="privacidade.html" target="_blank" rel="noopener">Política de Privacidade e Termos de Uso</a>. Ela explica quais dados tratamos, para quê e como você pode editá-los, baixá-los ou excluí-los.</p>
+  <div class="row"><button type="button" class="btn ghost" id="consNo">Recusar e sair</button><button type="button" class="btn" id="consOk">Li e aceito</button></div>
+</dialog>
+
+<dialog id="accDlg">
+  <h3>Minha conta e privacidade</h3>
+  <p style="margin:0 0 12px;font-size:14px;color:var(--brown2)">E-mail: <b id="aem"></b></p>
+  <div class="field"><label>Nome completo</label><input id="anm" maxlength="80"></div>
+  <div class="field"><label>Telefone (com DDD)</label><input id="aph" type="tel" inputmode="tel"></div>
+  <button type="button" class="btn" id="accSave">Salvar dados</button>
+  <p class="hint" id="aok"></p>
+  <h4 class="sec">Seus dados</h4>
+  <div style="display:grid;gap:8px">
+    <button type="button" class="btn soft" id="accExp">Baixar meus dados (JSON)</button>
+    <a href="privacidade.html" target="_blank" rel="noopener" class="btn ghost" style="text-align:center;text-decoration:none">Política de Privacidade</a>
+    <button type="button" class="btn ghost" id="accDel" style="color:#9a3412">Excluir minha conta e dados</button>
+  </div>
+  <div class="row" style="margin-top:14px"><button type="button" class="btn" onclick="accDlg.close()">Fechar</button></div>
+</dialog>
+
 <dialog id="nDlg">
   <h3>Avisos</h3>
   <div id="nBody" style="max-height:55vh;overflow:auto"></div>
@@ -341,6 +368,7 @@ input[readonly]{background:var(--cream);font-weight:700;color:var(--green)}
   <form id="profForm">
     <div class="field"><label>Nome completo</label><input id="cn" required maxlength="80"></div>
     <div class="field"><label>Telefone (com DDD)</label><input id="cp" type="tel" inputmode="tel" required placeholder="(51) 99999-9999"></div>
+    <div class="field"><label class="ck"><input id="cc" type="checkbox"><span>Li e aceito a <a href="privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>.</span></label></div>
     <div class="row"><button class="btn">Salvar</button></div>
   </form>
 </dialog>
@@ -388,7 +416,7 @@ const setMode = m => {
   $("pw").autocomplete = m === "in" ? "current-password" : "new-password";
   $("authErr").classList.add("hidden");
   document.querySelectorAll(".su").forEach(x => x.classList.toggle("hidden", m === "in"));
-  $("nm").required = $("ph").required = m === "up";
+  $("nm").required = $("ph").required = $("cons").required = m === "up";
 };
 $("tIn").onclick = () => setMode("in"); $("tUp").onclick = () => setMode("up");
 const msgs = {
@@ -396,10 +424,11 @@ const msgs = {
   "auth/weak-password": "A senha precisa ter pelo menos 6 caracteres.", "auth/invalid-email": "E-mail inválido.",
   "auth/popup-closed-by-user": "Login cancelado.", "auth/too-many-requests": "Muitas tentativas. Tente mais tarde.",
   "auth/operation-not-allowed": "Método de login não habilitado no Firebase.",
-  "app/invalid-profile": "Informe seu nome completo e um telefone válido com DDD.", "auth/network-request-failed": "Sem conexão. Tente novamente."
+  "app/invalid-profile": "Informe seu nome completo e um telefone válido com DDD.", "app/consent": "Aceite a Política de Privacidade para criar a conta.", "auth/network-request-failed": "Sem conexão. Tente novamente."
 };
 const showErr = e => { const b = $("authErr"); b.textContent = msgs[e.code] || "Algo deu errado. Tente novamente."; b.classList.remove("hidden"); };
 let signupP = null, profile = null, view = "home";
+const POLICY_V = "2026-11-29";
 const ADMIN = "eW2c4pVntDZHq0M9Hx7z26CUagw2";
 const digits = v => (v || "").replace(/\D/g, "");
 const okPhone = d => d.length === 10 || d.length === 11;
@@ -414,10 +443,11 @@ $("authForm").onsubmit = async e => {
     if (mode === "in") { await signInWithEmailAndPassword(auth, email, pw); return; }
     const name = $("nm").value.trim(), phone = digits($("ph").value);
     if (name.length < 3 || !okPhone(phone)) throw { code: "app/invalid-profile" };
+    if (!$("cons").checked) throw { code: "app/consent" };
     signupP = (async () => {
       const c = await createUserWithEmailAndPassword(auth, email, pw);
       await updateProfile(c.user, { displayName: name });
-      await setDoc(doc(db, "profiles", c.user.uid), { name, email: c.user.email, phone, createdAt: serverTimestamp(), updatedAt: serverTimestamp() });
+      await setDoc(doc(db, "profiles", c.user.uid), { name, email: c.user.email, phone, consent: { v: POLICY_V, at: serverTimestamp() }, createdAt: serverTimestamp(), updatedAt: serverTimestamp() });
       await sendEmailVerification(c.user);
     })();
     await signupP;
@@ -489,14 +519,18 @@ onAuthStateChanged(auth, async u => {
 
 async function loadProfile(u) {
   const s = await getDoc(doc(db, "profiles", u.uid));
-  if (s.exists() && s.data().name && s.data().phone) return { uid: u.uid, ...s.data() };
+  if (s.exists() && s.data().name && s.data().phone) {
+    const d0 = s.data();
+    return d0.consent && d0.consent.v === POLICY_V ? { uid: u.uid, ...d0 } : askConsent(u, d0);
+  }
   return new Promise(res => {
-    $("cn").value = u.displayName || ""; $("cp").value = "";
+    $("cn").value = u.displayName || ""; $("cp").value = ""; $("cc").checked = false;
     $("profDlg").oncancel = e => e.preventDefault();
     $("profDlg").showModal();
     $("profForm").onsubmit = async e => {
       e.preventDefault();
-      const d = { name: $("cn").value.trim(), email: u.email, phone: digits($("cp").value), createdAt: serverTimestamp(), updatedAt: serverTimestamp() };
+      const d = { name: $("cn").value.trim(), email: u.email, phone: digits($("cp").value), consent: { v: POLICY_V, at: serverTimestamp() }, createdAt: serverTimestamp(), updatedAt: serverTimestamp() };
+      if (!$("cc").checked) return alert("Aceite a Política de Privacidade para continuar.");
       if (d.name.length < 3 || !okPhone(d.phone)) return alert("Informe seu nome completo e um telefone válido com DDD.");
       await setDoc(doc(db, "profiles", u.uid), d);
       $("profDlg").close(); res({ uid: u.uid, ...d });
@@ -510,10 +544,10 @@ async function enter(u) {
   if (uid !== ADMIN) localStorage.removeItem(CK);
   try { if (!profile || profile.uid !== uid) profile = await loadProfile(u); }
   catch (e) { console.error(e); profile = { uid, name: u.displayName || u.email || "" }; }
+  if (!profile) return;
   show("app");
   $("who").textContent = (profile.name || "").split(" ")[0];
   $("admBtn").classList.toggle("hidden", uid !== ADMIN);
-  $("delAcc").classList.toggle("hidden", uid === ADMIN);
   setView("home");
   unsubPets = onSnapshot(query(collection(db, "users", uid, "pets"), orderBy("createdAt")), s => {
     pets = s.docs.map(d => ({ id: d.id, ...d.data() }));
@@ -1125,9 +1159,55 @@ async function sendAll() {
   alert(`${ok} notificações enviadas.`);
 }
 
+/* ---------- LGPD: consentimento, conta, exportação ---------- */
+function askConsent(u, d) {
+  return new Promise(res => {
+    $("consDlg").oncancel = e => e.preventDefault();
+    $("consDlg").showModal();
+    $("consOk").onclick = async () => {
+      try {
+        await setDoc(doc(db, "profiles", u.uid), { consent: { v: POLICY_V, at: serverTimestamp() }, updatedAt: serverTimestamp() }, { merge: true });
+        $("consDlg").close(); res({ uid: u.uid, ...d, consent: { v: POLICY_V } });
+      } catch (e) { alert("Não foi possível registrar o aceite. Tente novamente."); }
+    };
+    $("consNo").onclick = async () => { $("consDlg").close(); await signOut(auth); res(null); };
+  });
+}
+function openAcc() {
+  $("anm").value = profile.name || ""; $("aph").value = mask(profile.phone || ""); $("aem").textContent = auth.currentUser.email; $("aok").textContent = "";
+  $("accDel").classList.toggle("hidden", uid === ADMIN);
+  $("accDlg").showModal();
+}
+$("delAcc").onclick = openAcc;
+$("aph").oninput = e => e.target.value = mask(e.target.value);
+$("accSave").onclick = async () => {
+  const name = $("anm").value.trim(), phone = digits($("aph").value);
+  if (name.length < 3 || !okPhone(phone)) { $("aok").textContent = "Informe seu nome completo e um telefone válido com DDD."; return; }
+  try {
+    await setDoc(doc(db, "profiles", uid), { name, phone, updatedAt: serverTimestamp() }, { merge: true });
+    profile = { ...profile, name, phone }; $("who").textContent = name.split(" ")[0]; $("aok").textContent = "Dados atualizados.";
+  } catch (e) { $("aok").textContent = "Não foi possível salvar."; }
+};
+$("accExp").onclick = async () => {
+  const b = $("accExp"); b.disabled = true; b.textContent = "Preparando...";
+  try {
+    const clean = d => Object.fromEntries(Object.entries(d).filter(([k]) => k !== "idx" && k !== "due"));
+    const pr = await getDoc(doc(db, "profiles", uid)), ps = await getDocs(collection(db, "users", uid, "pets")), animais = [];
+    for (const p of ps.docs) { const rs = await getDocs(collection(p.ref, "records")); animais.push({ ...clean(p.data()), registros: rs.docs.map(x => clean(x.data())) }); }
+    const out = { exportado_em: new Date().toISOString(), conta: { email: auth.currentUser.email, ...(pr.exists() ? pr.data() : {}) }, animais };
+    const rep = (k, v) => v && typeof v === "object" && "seconds" in v && "nanoseconds" in v ? new Date(v.seconds * 1000).toISOString() : v;
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(out, rep, 2)], { type: "application/json" }));
+    a.download = "meus-dados-carteirinha.json"; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  } catch (e) { $("aok").textContent = "Não foi possível exportar agora."; }
+  b.disabled = false; b.textContent = "Baixar meus dados (JSON)";
+};
+
 /* ---------- excluir conta ---------- */
 const isGoogle = u => u.providerData.some(p => p.providerId === "google.com");
-$("delAcc").onclick = () => {
+$("accDel").onclick = () => {
+  $("accDlg").close();
   $("delErr").classList.add("hidden"); $("delTxt").value = ""; $("delPw").value = ""; $("delGo").disabled = true;
   $("delPwF").classList.toggle("hidden", isGoogle(auth.currentUser));
   $("delDlg").showModal();
@@ -1151,6 +1231,7 @@ $("delGo").onclick = async () => {
     if (n) await batch.commit();
     for (const p of ps.docs) await pushIdx(p.id, p.data(), [], true);
     await setDoc(doc(db, "profiles", uid), { deleted: true, updatedAt: serverTimestamp() });
+    ["pet_nt_", "pet_msgs_", "pet_unread_"].forEach(k => localStorage.removeItem(k + uid));
     await deleteUser(u);
     $("delDlg").close();
   } catch (e) {
